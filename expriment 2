@@ -1,0 +1,29 @@
+/* exp2_decision.c - largest of three and grade with switch */
+#include <stdio.h>
+
+int main(void) {
+    int x, y, z;
+    printf("Enter three integers: ");
+    if (scanf("%d %d %d", &x, &y, &z) != 3) return 1;
+
+    /* find largest */
+    int largest = x;
+    if (y > largest) largest = y;
+    if (z > largest) largest = z;
+
+    printf("Largest = %d\n", largest);
+
+    /* grade using switch on tens place */
+    int marks;
+    printf("Enter marks (0-100): ");
+    if (scanf("%d", &marks) != 1) return 1;
+    int tens = marks / 10;
+    switch (tens) {
+        case 10: case 9: printf("Grade: A\n"); break;
+        case 8: printf("Grade: B\n"); break;
+        case 7: printf("Grade: C\n"); break;
+        case 6: printf("Grade: D\n"); break;
+        default: printf("Grade: F\n"); break;
+    }
+    return 0;
+}
