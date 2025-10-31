@@ -1,0 +1,45 @@
+/* exp4_arrays_strings.c - sort and palindrome */
+#include <stdio.h>
+#include <string.h>
+#include <ctype.h>
+
+void sort_array(int *a, int n) {
+    for (int i = 0; i < n-1; ++i)
+        for (int j = i+1; j < n; ++j)
+            if (a[j] < a[i]) {
+                int t = a[i]; a[i] = a[j]; a[j] = t;
+            }
+}
+
+int is_palindrome(const char *s) {
+    int i = 0, j = strlen(s) - 1;
+    while (i < j) {
+        while (i < j && !isalnum((unsigned char)s[i])) ++i;
+        while (i < j && !isalnum((unsigned char)s[j])) --j;
+        if (tolower((unsigned char)s[i]) != tolower((unsigned char)s[j])) return 0;
+        ++i; --j;
+    }
+    return 1;
+}
+
+int main(void) {
+    int n;
+    printf("Enter number of elements: ");
+    if (scanf("%d", &n) != 1 || n <= 0) return 1;
+    int a[n];
+    printf("Enter %d integers:\n", n);
+    for (int i = 0; i < n; ++i) scanf("%d", &a[i]);
+    sort_array(a, n);
+    printf("Sorted: ");
+    for (int i = 0; i < n; ++i) printf("%d ", a[i]);
+    printf("\n");
+
+    getchar(); /* consume newline */
+    char s[256];
+    printf("Enter a string to test palindrome: ");
+    if (!fgets(s, sizeof s, stdin)) return 1;
+    /* strip newline */
+    s[strcspn(s, "\n")] = 0;
+    printf("'%s' is %s\n", s, is_palindrome(s) ? "a palindrome" : "not a palindrome");
+    return 0;
+}
