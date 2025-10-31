@@ -1,0 +1,44 @@
+/* exp5_functions.c - gcd and fibonacci */
+#include <stdio.h>
+
+/* Euclidean gcd */
+int gcd(int a, int b) {
+    if (a < 0) a = -a;
+    if (b < 0) b = -b;
+    while (b) {
+        int t = a % b;
+        a = b;
+        b = t;
+    }
+    return a;
+}
+
+/* recursive Fibonacci (inefficient for large n) */
+long fib_rec(int n) {
+    if (n <= 1) return n;
+    return fib_rec(n-1) + fib_rec(n-2);
+}
+
+/* iterative Fibonacci */
+long fib_iter(int n) {
+    if (n <= 1) return n;
+    long a = 0, b = 1;
+    for (int i = 2; i <= n; ++i) {
+        long t = a + b; a = b; b = t;
+    }
+    return b;
+}
+
+int main(void) {
+    int x, y;
+    printf("Enter two integers for GCD: ");
+    if (scanf("%d %d", &x, &y) != 2) return 1;
+    printf("GCD(%d, %d) = %d\n", x, y, gcd(x, y));
+
+    int n;
+    printf("Enter n for Fibonacci (n<=40 recommended for recursion): ");
+    if (scanf("%d", &n) != 1) return 1;
+    printf("Fib_recursive(%d) = %ld\n", n, fib_rec(n));
+    printf("Fib_iterative(%d) = %ld\n", n, fib_iter(n));
+    return 0;
+}
