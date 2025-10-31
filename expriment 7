@@ -1,0 +1,44 @@
+/* exp6_pointers_structs.c - swap and student structure */
+#include <stdio.h>
+#include <string.h>
+
+void swap_int(int *p, int *q) {
+    int t = *p;
+    *p = *q;
+    *q = t;
+}
+
+typedef struct {
+    char name[50];
+    int roll;
+    float marks;
+} Student;
+
+int main(void) {
+    int a = 5, b = 9;
+    printf("Before swap: a = %d, b = %d\n", a, b);
+    swap_int(&a, &b);
+    printf("After swap: a = %d, b = %d\n\n", a, b);
+
+    int n;
+    printf("Enter number of students (<=10): ");
+    if (scanf("%d", &n) != 1 || n <= 0 || n > 10) return 1;
+    Student s[n];
+    for (int i = 0; i < n; ++i) {
+        printf("Student %d name: ", i+1);
+        getchar(); /* consume newline */
+        fgets(s[i].name, sizeof s[i].name, stdin);
+        s[i].name[strcspn(s[i].name, "\n")] = 0;
+        printf("roll: ");
+        scanf("%d", &s[i].roll);
+        printf("marks: ");
+        scanf("%f", &s[i].marks);
+    }
+    /* find top student */
+    int top = 0;
+    for (int i = 1; i < n; ++i)
+        if (s[i].marks > s[top].marks) top = i;
+
+    printf("\nTop student: %s (Roll: %d) Marks: %.2f\n", s[top].name, s[top].roll, s[top].marks);
+    return 0;
+}
